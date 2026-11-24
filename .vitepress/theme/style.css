@@ -1,0 +1,144 @@
+/* Laravel-docs look on top of VitePress's default theme: Figtree, Laravel red as the accent, a calm reading column, quiet code blocks. */
+:root {
+  --vp-font-family-base: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vp-c-brand-1: #f53003;
+  --vp-c-brand-2: #ff4433;
+  --vp-c-brand-3: #f53003;
+  --vp-c-brand-soft: rgba(245, 48, 3, 0.10);
+  --vp-home-hero-name-color: #f53003;
+  --vp-code-bg: rgba(245, 48, 3, 0.07);
+  --vp-code-color: #c0280a;
+  --vp-sidebar-width: 290px;
+  --vp-layout-max-width: 1440px;
+}
+.dark {
+  --vp-c-bg-alt: #161618;
+  --vp-c-brand-1: #ff5a3c;
+  --vp-c-brand-2: #ff7559;
+  --vp-c-brand-3: #ff5a3c;
+  --vp-c-brand-soft: rgba(255, 90, 60, 0.14);
+  --vp-code-bg: rgba(255, 90, 60, 0.12);
+  --vp-code-color: #ff8a73;
+}
+
+/* sidebar: section titles small and spaced like Laravel's, active page in red with a left rule */
+.VPSidebarItem.level-0 > .item > .text { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--vp-c-text-1); }
+.VPSidebarItem.level-1 .text { font-size: 14px; }
+.VPSidebarItem.is-active > .item .link > .text { color: var(--vp-c-brand-1); font-weight: 600; }
+.VPSidebarItem.level-1.is-active > .item { box-shadow: inset 2px 0 0 var(--vp-c-brand-1); padding-left: 10px; margin-left: -12px; }
+
+/* reading column */
+.vp-doc { font-size: 16px; line-height: 1.75; }
+.vp-doc h1 { font-size: 2.25rem; letter-spacing: -0.02em; font-weight: 700; }
+.vp-doc h2 { border-top: none; margin-top: 3rem; padding-top: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.vp-doc h2 .header-anchor { top: 0; }
+.vp-doc h3 { font-size: 1.2rem; }
+.vp-doc a { text-decoration: none; font-weight: 500; }
+.vp-doc a:hover { text-decoration: underline; }
+
+/* tables: light rules, no zebra */
+.vp-doc table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 14.5px; }   /* wide tables scroll inside the column, never under the aside */
+.vp-doc tr:nth-child(2n) { background: transparent; }
+.vp-doc th { background: var(--vp-c-bg-alt); font-weight: 600; text-align: left; }
+.vp-doc th, .vp-doc td { border: none; border-bottom: 1px solid var(--vp-c-divider); padding: 10px 14px; }
+
+/* code: soft blocks with a hairline border */
+.vp-doc div[class*='language-'] { border-radius: 10px; border: 1px solid var(--vp-c-divider); }
+.vp-doc :not(pre) > code { border-radius: 5px; padding: 2px 6px; font-size: 0.86em; }
+
+/* blockquotes ("In StreamForge:", notes) as Laravel-style callouts */
+.vp-doc blockquote { border-left: 3px solid var(--vp-c-brand-1); background: var(--vp-c-brand-soft); border-radius: 0 8px 8px 0; padding: 12px 18px; color: var(--vp-c-text-1); }
+.vp-doc blockquote > p { margin: 0; }
+
+/* "On this page" */
+.VPDocAsideOutline .outline-title { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* light mode only: a warm off-white sidebar and table header (dark mode keeps VitePress's own dark surfaces) */
+:root:not(.dark) { --vp-c-bg-alt: #fbfbfa; }
+
+/* code blocks follow the light/dark toggle (github-light / one-dark-pro) */
+:root { --vp-code-block-bg: #f6f6f4; --vp-code-block-color: #24292e; --vp-code-line-number-color: #a0a0a8; --vp-code-copy-code-bg: #e8e8e5; --vp-code-copy-code-hover-bg: #dcdcd8; --vp-code-lang-color: #8a8a93; }
+.dark { --vp-code-block-bg: #161618; --vp-code-block-color: #e6e6e6; --vp-code-line-number-color: #6b6b72; --vp-code-copy-code-bg: #2a2a2e; --vp-code-copy-code-hover-bg: #34343a; }
+.vp-doc div[class*='language-'] { margin: 22px 0; }
+.vp-doc div[class*='language-'] pre { padding: 22px 0; }
+.vp-doc div[class*='language-'] code { font-size: 14px; line-height: 1.8; }
+.vp-doc div[class*='language-'].line-numbers-mode .line-numbers-wrapper { padding-top: 22px; border-right: none; }
+
+/* a class name that links to its API page: the code style, with a quiet underline */
+.vp-doc a.api-link { text-decoration: none; }
+.vp-doc a.api-link code { border-bottom: 1px dashed var(--vp-c-brand-1); border-radius: 5px 5px 0 0; }
+.vp-doc a.api-link:hover code { background: var(--vp-c-brand-soft); }
+
+/* ---- blog: post list, date + tags above a post, tag pages ---- */
+.post-list { list-style: none; padding: 0 !important; margin: 1.5rem 0 0; }
+.post-list li { padding: 22px 0; border-bottom: 1px solid var(--vp-c-divider); margin: 0 !important; }
+.post-list li:first-child { padding-top: 6px; }
+.post-list time { display: block; font-size: 13px; color: var(--vp-c-text-2); letter-spacing: .02em; }
+.vp-doc .post-list a.post-title { font-size: 1.3rem; font-weight: 700; color: var(--vp-c-text-1); letter-spacing: -0.01em; }
+.vp-doc .post-list a.post-title:hover { color: var(--vp-c-brand-1); text-decoration: none; }
+.post-list .post-desc { margin: 6px 0 0; color: var(--vp-c-text-2); }
+.post-tags, .post-meta, .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.post-meta { margin: 0 0 18px; font-size: 14px; color: var(--vp-c-text-2); }
+.post-meta time { margin-right: 6px; }
+.tag-cloud { margin-bottom: 1rem; }
+.vp-doc a.tag, a.tag { font-size: 12.5px; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); text-decoration: none; }
+a.tag:hover { text-decoration: none !important; filter: brightness(1.1); }
+a.tag span { opacity: .6; margin-left: 2px; }
+.post-empty { color: var(--vp-c-text-2); }
+
+/* ---- <CppRun>: a run button and output panel under a code block ---- */
+.cpp-run { margin: 22px 0; }
+.cpp-run > div[class*='language-'] { margin-bottom: 0 !important; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.cpp-run-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--vp-c-divider); border-top: none; background: var(--vp-c-bg-alt); }
+.cpp-run-btn { background: var(--vp-c-brand-1); color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.cpp-run-btn:disabled { opacity: .6; cursor: progress; }
+.cpp-run-link { background: none; border: none; color: var(--vp-c-text-2); font-size: 13px; cursor: pointer; padding: 0; }
+.cpp-run-link:hover { color: var(--vp-c-brand-1); }
+.cpp-run-where { margin-left: auto; font-size: 12.5px; color: var(--vp-c-text-3); }
+.cpp-run-out { border: 1px solid var(--vp-c-divider); border-top: none; border-radius: 0 0 10px 10px; padding: 10px 14px; background: var(--vp-code-block-bg); }
+.cpp-run-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--vp-c-text-3); margin-bottom: 6px; }
+.cpp-run-out.failed .cpp-run-label { color: #d93025; }
+.cpp-run-out pre { margin: 0; font-family: var(--vp-font-family-mono); font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--vp-code-block-color); }
+.cpp-run-out pre.stderr { color: #d93025; }
+.cpp-run-out pre.empty { color: var(--vp-c-text-3); }
+
+/* ---- cppreference-style syntax cards & standard version badges ---- */
+.std-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--vp-brand-soft, var(--vp-c-brand-soft)); color: var(--vp-c-brand-1); vertical-align: middle; margin-left: 6px; letter-spacing: .01em; }
+.syntax-box { border: 1px solid var(--vp-c-divider); border-left: 3px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-bg-alt); padding: 14px 18px; margin: 16px 0 22px; font-family: var(--vp-font-family-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+.syntax-box .syntax-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.syntax-box .syntax-row + .syntax-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--vp-c-divider); }
+.syntax-box .syntax-num { color: var(--vp-c-text-3); font-size: 12px; user-select: none; white-space: nowrap; }
+
+/* ---- Home page Obsidian-style Knowledge Graph + live search ---- */
+.kg-shell { margin: 20px 0 32px; }
+.kg-search-row { margin-bottom: 12px; }
+.kg-search-box { display: flex; align-items: center; gap: 10px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-alt); padding: 8px 14px; transition: border-color .15s, box-shadow .15s; }
+.kg-search-box:focus-within { border-color: var(--vp-c-brand-1); box-shadow: 0 0 0 3px var(--vp-c-brand-soft); }
+.kg-search-icon { font-size: 18px; color: var(--vp-c-text-3); line-height: 1; }
+.kg-search-input { flex: 1; border: none; outline: none; background: transparent; color: var(--vp-c-text-1); font-size: 15px; font-family: inherit; }
+.kg-clear-btn { border: none; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.kg-results { margin-bottom: 14px; }
+.kg-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.kg-result-card { display: flex; flex-direction: column; gap: 3px; padding: 10px 13px; border: 1px solid var(--vp-c-divider); border-radius: 9px; background: var(--vp-c-bg-alt); text-decoration: none !important; transition: border-color .15s, transform .1s; }
+.kg-result-card:hover { border-color: var(--vp-c-brand-1); transform: translateY(-1px); }
+.kg-result-section { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--vp-c-brand-1); font-weight: 600; }
+.kg-result-title { font-size: 14px; color: var(--vp-c-text-1); }
+.kg-result-desc { font-size: 12.5px; color: var(--vp-c-text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+.kg-no-hits { font-size: 14px; color: var(--vp-c-text-2); margin: 4px 0 8px; }
+.kg-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.kg-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.kg-pill { border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-alt); color: var(--vp-c-text-2); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all .15s; }
+.kg-pill:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
+.kg-pill.active { background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); color: #fff; }
+.kg-meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--vp-c-text-3); }
+.kg-reset { border: 1px solid var(--vp-c-divider); background: transparent; color: var(--vp-c-text-2); border-radius: 6px; padding: 2px 9px; font-size: 12px; cursor: pointer; }
+.kg-reset:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.kg-canvas-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--vp-c-divider); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); }
+.kg-canvas { display: block; touch-action: none; cursor: grab; }
+.kg-canvas:active { cursor: grabbing; }
+.kg-canvas.pointer { cursor: pointer; }
+.kg-tooltip { position: absolute; pointer-events: none; max-width: 240px; padding: 9px 12px; border-radius: 8px; background: rgba(20, 20, 24, 0.94); border: 1px solid rgba(255, 255, 255, 0.12); color: #f1f2f6; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); z-index: 10; }
+.kg-tip-section { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #ff6b54; font-weight: 600; }
+.kg-tip-title { font-size: 13.5px; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+.kg-tip-desc { font-size: 12px; color: rgba(226, 228, 234, 0.78); margin-top: 4px; line-height: 1.4; }
+.kg-tip-hint { font-size: 11px; color: rgba(255, 255, 255, 0.45); margin-top: 5px; }
