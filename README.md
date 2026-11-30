@@ -29,7 +29,7 @@ tags: [python, logging]
 ### C++ (`languages/cpp/`)
 | Series | Posts | What it covers |
 |---|---|---|
-| [basics/](languages/cpp/basics/) | 39 | Control flow & init, data types, functions & overloading, classes & unions, loops, exceptions, memory & allocators, and templates |
+| [basics/](languages/cpp/basics/) | 42 | Control flow & init, data types, conventions, functions & overloading, classes & unions, loops, exceptions, memory & allocators, and templates |
 | [modern-cpp/](languages/cpp/modern-cpp/) | 28 | C++20 & C++23 side-by-side: concepts, ranges, coroutines, `jthread`, `expected`, `mdspan`, flat containers, modules, and more |
 | [stdlib/](languages/cpp/stdlib/) | 19 | Standard Library: Numerics (`<cmath>`, `<random>`, `<linalg>`, `<simd>`), `<chrono>`, I/O & `<filesystem>`, and Concurrency (`<thread>`, `<atomic>`, `<mutex>`, `<future>`, RCU/hazard pointers) |
 | [string/](languages/cpp/string/) | 6 | Basics, searching, editing, converting, `std::string_view`, splitting |

@@ -33,7 +33,7 @@ Every variable in C++ has an initialization form (`=`, `()`, or `{}`), a mutabil
   </div>
 </div>
 
-- **Copy, direct, and brace initialization** *(1)* — `{}` value-initializes built-ins to `0` when empty (`int zero{};`) and rejects narrowing conversions at compile time.
+- **Copy, direct, and brace initialization** *(1)* — `T b(arg1, arg2);` calls a constructor directly (it declares a **variable** `b`, not a function call); `{}` value-initializes built-ins to `0` when empty (`int zero{};`) and rejects narrowing conversions at compile time.
 - **`const` vs. `constexpr`** *(2)* — `const` forbids modification after initialization (runtime or compile-time); `constexpr` requires the value to be known at compile time so it can be used in `std::array` sizes and `static_assert`.
 - **`namespace outer::inner`** *(3)* — groups related declarations under a qualified prefix (`outer::inner::name`), shortening access via namespace aliases (`namespace ui = app::ui;`) or targeted `using` declarations.
 
@@ -212,6 +212,8 @@ clamp(-5, 0, 10) = 0
 
 ## Notes & gotchas
 
+- **Direct initialization `Type name(arg1, arg2);` is NOT a function call:** Even though it uses parentheses, whenever a **type name** comes first (e.g., `std::string stars(5, '*');` or `std::unique_ptr<T, D> state(ptr, deleter);`), C++ is creating a variable named `stars` / `state` and passing those arguments to its constructor.
+- **Watch out for the "Most Vexing Parse":** Writing `MyClass x();` with empty parentheses declares a **function** named `x` returning `MyClass`, not a variable! Use `MyClass x;` or `MyClass x{};` for default construction.
 - **Avoid `using namespace std;` in headers:** A file-scope `using namespace` leaks into every translation unit that includes the header and can cause subtle overload ambiguities. Prefer `std::` qualification or function-scoped `using` declarations.
 - **Avoid shadowing with `-Wshadow`:** Accidentally redeclaring a variable name in an inner block makes it easy to think you updated the outer variable when you didn't.
 - **Watch out for `std::vector` with `{}` vs `()`:** `std::vector<int>(5, 1)` creates five `1`s, while `std::vector<int>{5, 1}` creates two elements (`5` and `1`) because `{}` prefers `std::initializer_list` constructors.

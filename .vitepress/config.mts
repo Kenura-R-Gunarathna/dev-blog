@@ -11,6 +11,9 @@ const field = (src: string, key: string) =>
 const LABELS: Record<string, string> = {
   cpp: 'C++',
   go: 'Go',
+  python: 'Python',
+  rust: 'Rust',
+  api: 'Backend APIs',
   'graphics-wasm': 'Graphics & WASM',
   'build-systems': 'Build Systems',
   cmake: 'CMake',

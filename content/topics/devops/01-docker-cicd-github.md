@@ -325,6 +325,10 @@ Layer ordering is the single biggest impact on build speed. Always put things th
 ## See also
 
 - [Git + GitHub CLI: A Unified Terminal Workflow](/topics/devops/02-git-gh-productivity) — watching CI runs, managing PRs, and cutting releases from the terminal
+- [Podman on macOS with Standard Dockerfiles & Compose](/topics/devops/03-podman-with-dockerfiles) — running Podman locally while shipping standard Dockerfiles & Compose files
+- [Azure CLI, Container Deployment & Cloud Architecture Playbook](/topics/devops/04-azure-cli-cloud-deploy) — deploying containerized apps to Azure Container Apps with ACR, Key Vault, and GitHub Actions
+- [Multi-DB Connections, Fail-Safe Architecture, and Vertical vs. Horizontal Scaling](/topics/devops/05-databases-failsafe-and-scaling) — connecting to single/multiple DBs, health probes, failover, and scaling
+- [CI/CD Pipelines, Commit vs. Tag Releases & GitHub Secrets Management](/topics/devops/07-cicd-release-workflows-and-secrets) — staging vs. production workflows, SemVer tags, OIDC, and `gh secret set`
 
 ## Official reference
 
