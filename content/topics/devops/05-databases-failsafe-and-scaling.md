@@ -397,9 +397,9 @@ Quick, crisp talking points if asked about scaling, resilience, or databases:
 ## See also
 
 - [Azure ERP Cloud Architecture Blueprint: Networking, Security, AI & Cost Control](/topics/devops/06-azure-erp-architecture-blueprint) — VNet/Private Endpoints, Entra ID, async queues, AI bonus, SKU costs, and demo checklist
-- [Python Production APIs: FastAPI, Async SQLAlchemy, Alembic & Azure Deploy](/languages/python/01-fastapi-production-api)
-- [Go Production APIs: Chi, pgxpool, Goose Migrations & Azure Deploy](/languages/go/api/01-go-production-api)
-- [Rust Production APIs: Axum, SQLx Migrations, cargo-chef Docker & Azure Deploy](/languages/rust/01-axum-production-api)
+- [Python Production APIs: FastAPI, Async SQLAlchemy, Alembic & Azure Deploy](/topics/backend-apis/02-fastapi-production-api)
+- [Go Production APIs: Chi, pgxpool, Goose Migrations & Azure Deploy](/topics/backend-apis/01-go-production-api)
+- [Rust Production APIs: Axum, SQLx Migrations, cargo-chef Docker & Azure Deploy](/topics/backend-apis/03-axum-production-api)
 - [Podman on macOS with Standard Dockerfiles & Compose](/topics/devops/03-podman-with-dockerfiles) — Podman Compose networking, multi-language Dockerfiles, and Apple Silicon `amd64` builds
 - [Azure CLI, Container Deployment & Cloud Architecture Playbook](/topics/devops/04-azure-cli-cloud-deploy) — step-by-step Azure CLI deployment, ACR cloud builds, Key Vault, and GitHub Actions
 - [Docker, Docker Hub, GitHub Packages, and CI/CD Pipelines](/topics/devops/01-docker-cicd-github) — multi-stage builds and CI/CD fundamentals

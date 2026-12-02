@@ -8,8 +8,8 @@
   --vp-home-hero-name-color: #f53003;
   --vp-code-bg: rgba(245, 48, 3, 0.07);
   --vp-code-color: #c0280a;
-  --vp-sidebar-width: 290px;
-  --vp-layout-max-width: 1440px;
+  --vp-sidebar-width: 340px;
+  --vp-layout-max-width: min(100vw, 1800px);
 }
 .dark {
   --vp-c-bg-alt: #161618;
@@ -22,12 +22,16 @@
 }
 
 /* sidebar: section titles small and spaced like Laravel's, active page in red with a left rule */
+.VPSidebar { padding-right: 20px; }
 .VPSidebarItem.level-0 > .item > .text { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--vp-c-text-1); }
-.VPSidebarItem.level-1 .text { font-size: 14px; }
+.VPSidebarItem.level-1 .text { font-size: 13.5px; line-height: 1.4; padding: 6px 0; }
+.VPSidebarItem.level-1 .items { padding-left: 12px; }
+.VPSidebarItem .indicator { left: -13px; top: 5px; bottom: 5px; }
 .VPSidebarItem.is-active > .item .link > .text { color: var(--vp-c-brand-1); font-weight: 600; }
 .VPSidebarItem.level-1.is-active > .item { box-shadow: inset 2px 0 0 var(--vp-c-brand-1); padding-left: 10px; margin-left: -12px; }
 
 /* reading column */
+.VPDoc.has-aside .content-container { max-width: 780px; }
 .vp-doc { font-size: 16px; line-height: 1.75; }
 .vp-doc h1 { font-size: 2.25rem; letter-spacing: -0.02em; font-weight: 700; }
 .vp-doc h2 { border-top: none; margin-top: 3rem; padding-top: 0; font-size: 1.6rem; letter-spacing: -0.01em; }

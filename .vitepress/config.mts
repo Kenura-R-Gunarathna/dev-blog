@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, utimesSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { startRunner } from '../runner/server.mjs'
 
@@ -12,9 +12,12 @@ const LABELS: Record<string, string> = {
   cpp: 'C++',
   go: 'Go',
   python: 'Python',
+  build123d: 'build123d',
   rust: 'Rust',
   api: 'Backend APIs',
+  'backend-apis': 'Backend APIs',
   'graphics-wasm': 'Graphics & WASM',
+  embedded: 'Embedded (ESP-IDF)',
   'build-systems': 'Build Systems',
   cmake: 'CMake',
   ninja: 'Ninja',
@@ -36,6 +39,41 @@ const LABELS: Record<string, string> = {
   io: 'Input / Output',
   chrono: 'Date & Time (chrono)',
   streamforgedb: 'StreamForgeDB',
+  'flowlens-chart': 'FlowLens Chart (Rust/egui)',
+  egui: 'egui & eframe',
+  tokio: 'Tokio & WebSockets',
+  serde: 'serde',
+  'wasm-bindgen': 'wasm-bindgen',
+  extism: 'Extism',
+  'variables-and-types': 'Variables & Types',
+  'control-flow-and-functions': 'Control Flow & Functions',
+  'ownership-and-borrowing': 'Ownership & Borrowing',
+  'structs-and-enums': 'Structs & Enums',
+  'error-handling': 'Error Handling',
+  'traits-and-generics': 'Traits & Generics',
+  'collections-and-iterators': 'Collections & Iterators',
+  'smart-pointers': 'Smart Pointers',
+  'modules-and-cargo': 'Modules & Cargo',
+  concurrency: 'Concurrency',
+  'program-structure': 'Program Structure',
+  advanced: 'Advanced',
+  'machine-learning': 'Machine Learning',
+  foundations: 'Foundations',
+  'data-preparation': 'Data Preparation',
+  regression: 'Regression',
+  classification: 'Classification',
+  'kernel-methods': 'Kernel Methods (SVM)',
+  'trees-and-ensembles': 'Trees & Ensembles',
+  'neural-networks': 'Neural Networks',
+  numpy: 'NumPy',
+  pandas: 'pandas',
+  matplotlib: 'Matplotlib',
+  seaborn: 'seaborn',
+  'scikit-learn': 'scikit-learn',
+  tensorflow: 'TensorFlow / Keras',
+  'dataset-loaders': 'Dataset Loaders',
+  'ml-neural-computation-coursework': 'ML & Neural Computation Coursework',
+  'xiao-voice-kws': 'XIAO Voice KWS (nRF52840)',
 }
 const pretty = (name: string) =>
   LABELS[name] ?? name.replace(/^\d+[-_]/, '').replace(/[-_]+/g, ' ').replace(/^./, c => c.toUpperCase())
@@ -91,11 +129,13 @@ export default withMermaid(defineConfig({
   lastUpdated: true,
   srcExclude: ['README.md'],
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap' }],
     ['script', {}, `try{if(!localStorage.getItem('blog-default-light')){localStorage.setItem('blog-default-light','1');localStorage.setItem('vitepress-theme-appearance','light')}}catch(e){}`],
   ],
   markdown: {
+    math: true,
     lineNumbers: true,
     anchor: {
       slugify: (str: string) => str.trim().toLowerCase()
@@ -114,8 +154,8 @@ export default withMermaid(defineConfig({
   },
   themeConfig: {
     nav: [
-      { text: 'Languages', link: '/languages/cpp/spdlog/01-first-log' },
-      { text: 'Topics', link: '/topics/logging/choosing-a-logger' },
+      { text: 'Languages', link: '/languages/cpp/' },
+      { text: 'Topics', link: '/topics/' },
       { text: 'Projects', link: '/projects/streamforgedb/' },
       { text: 'Tags', link: '/tags' },
     ],
@@ -126,13 +166,30 @@ export default withMermaid(defineConfig({
     footer: { copyright: `© ${new Date().getFullYear()} Kenura Gunarathna` },
   },
   vite: {
-    plugins: [{
-      name: 'cpp-runner',
-      configureServer(server) {
-        const r = startRunner()
-        server.httpServer?.on('close', () => r.close())
+    plugins: [
+      {
+        name: 'cpp-runner',
+        configureServer(server) {
+          const r = startRunner()
+          server.httpServer?.on('close', () => r.close())
+        },
       },
-    }],
+      {
+        name: 'watch-sidebar',
+        configureServer(server) {
+          const configPath = fileURLToPath(import.meta.url)
+          let ready = false
+          server.watcher.on('ready', () => { ready = true })
+          const reload = (file: string) => {
+            if (!ready || !file.endsWith('.md')) return
+            const now = new Date()
+            utimesSync(configPath, now, now)
+          }
+          server.watcher.on('add', reload)
+          server.watcher.on('unlink', reload)
+        },
+      },
+    ],
   },
   mermaid: {},
 }))

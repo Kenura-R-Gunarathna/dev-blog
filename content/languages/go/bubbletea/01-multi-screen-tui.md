@@ -281,7 +281,7 @@ The cost: TUI development is more manual than React — no component library, no
 
 ## See also
 
-- [Go: Error handling](/languages/go/basics/01-error-handling) — handling and wrapping errors cleanly across goroutines
+- [Go: Error handling](/languages/go/basics/06-error-handling) — handling and wrapping errors cleanly across goroutines
 - [Git + GitHub CLI: A Unified Terminal Workflow](/topics/devops/02-git-gh-productivity) — staying productive in the terminal without switching to a browser
 
 ## Official reference
