@@ -189,15 +189,15 @@ Uncommenting the first line:
 
 ```text
 error[E0599]: no method named `send` found for struct `Socket<Closed>` in the current scope
-  |
-4 | pub struct Socket<S> { addr: String, sent: usize, _s: PhantomData<S> }
-  | -------------------- method `send` not found for this struct
+  --> src/main.rs:33:13
+   |
+ 6 | pub struct Socket<S> { addr: String, sent: usize, _s: PhantomData<S> }
+   | -------------------- method `send` not found for this struct
 ...
-  |     _closed.send("late");
-  |             ^^^^ method not found in `Socket<Closed>`
-  |
-  = note: the method was found for
-          - `Socket<Open>`
+33 |     _closed.send("late");   // see error below
+   |             ^^^^ method not found in `Socket<Closed>`
+   |
+   = note: the method was found for `Socket<Open>`
 ```
 
 Because transitions take `self` by value, the old state is moved and cannot be reused. `Closed` and `Open` are zero-sized, so `Socket<S>` is the same size as `(String, usize)`.
@@ -269,7 +269,7 @@ fn main() {
 // In another crate:
 // struct MyEx;
 // impl feed::Exchange for MyEx { ... }
-// error[E0277]: the trait bound `MyEx: Sealed` is not satisfied
+// error[E0277]: the trait bound `MyEx: feed::private::Sealed` is not satisfied
 ```
 
 ```text

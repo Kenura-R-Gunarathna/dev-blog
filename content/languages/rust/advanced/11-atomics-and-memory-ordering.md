@@ -259,13 +259,14 @@ RUSTFLAGS="--cfg loom" cargo test --release --test message_passing
 ```
 
 ```text
-thread 'message_passing' panicked at tests/message_passing.rs:16:13:
+---- message_passing stdout ----
+thread 'message_passing' (31375576) panicked at tests/message_passing.rs:16:13:
 assertion `left == right` failed
   left: 0
  right: 42
 ```
 
-Fix the store to `Release` and loom explores every schedule without a failure. Code under test must use `loom`'s types under `cfg(loom)` (a small `sync` shim module re-exporting either `std` or `loom` types is the usual pattern), and declare the cfg in `Cargo.toml`: `[lints.rust] unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }`.
+Fix the store to `Release` and loom explores every schedule without a failure. Code under test must use `loom`'s types under `cfg(loom)` (a small `sync` shim module re-exporting either `std` or `loom` types is the usual pattern), add loom only for that cfg (`[target.'cfg(loom)'.dev-dependencies] loom = "0.7"`), and declare the cfg in `Cargo.toml`: `[lints.rust] unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }`. (The number after the thread name is a thread ID and differs per run.)
 
 ---
 

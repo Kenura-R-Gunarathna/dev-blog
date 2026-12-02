@@ -42,7 +42,7 @@ Rust's defaults are fast, but "fast by default" is not "optimal". The workflow i
 | `codegen-units` | `16` | `1` gives the optimiser the whole crate at once |
 | `panic` | `"unwind"` | `"abort"` drops landing pads; can't `catch_unwind` |
 | `debug` | `false` | `true` or `"line-tables-only"` for profiling; no runtime cost |
-| `strip` | `"none"` | `"symbols"` for smaller shipped binaries |
+| `strip` | `"debuginfo"` (when `debug` is off, since 1.77) | `"symbols"` for smaller shipped binaries |
 
 ### Tools
 
@@ -97,11 +97,11 @@ criterion_main!(benches);
 ```
 
 ```text
-sum_indexed             time:   [1.0412 µs 1.0436 µs 1.0463 µs]
-sum_iter                time:   [1.0398 µs 1.0421 µs 1.0447 µs]
+sum_indexed             time:   [816.76 ns 828.79 ns 843.52 ns]
+sum_iter                time:   [808.54 ns 810.37 ns 812.46 ns]
 ```
 
-(Numbers from one machine; yours will differ.) They are identical: LLVM proves `i < v.len()` in the indexed loop and removes the bounds check, then vectorises both. Iterators are not magic-fast, they are **reliably** fast because there is no index to check.
+(Numbers from one Apple Silicon machine, with criterion's outlier lines trimmed; yours will differ, and run-to-run noise on a busy machine can easily be ±20 %.) They are effectively identical, and the generated assembly is the same: LLVM proves `i < v.len()` in the indexed loop and removes the bounds check, then vectorises both. Iterators are not magic-fast, they are **reliably** fast because there is no index to check.
 
 ### 2. Profiling with a flamegraph
 
@@ -134,7 +134,7 @@ fn render_slow(rows: &[(u32, f64)]) -> Vec<String> {
 fn render_into(rows: &[(u32, f64)], out: &mut String) {
     out.clear();                       // keeps the capacity
     for (id, px) in rows {
-        let _ = write!(out, "{id}:{px:.2}\n");
+        let _ = writeln!(out, "{id}:{px:.2}");
     }
 }
 
@@ -164,7 +164,8 @@ Checklist:
 ### 4. Bounds-check elimination
 
 ```rust
-// Three bounds checks per iteration: a[i], b[i], out[i]
+// Bounds checks on a[i] and b[i] (out[i] is proven by the loop range);
+// LLVM has to keep a checked path in case a or b is shorter than out
 pub fn add_slow(a: &[f32], b: &[f32], out: &mut [f32]) {
     for i in 0..out.len() {
         out[i] = a[i] + b[i];
@@ -229,12 +230,19 @@ fn sum_f32(xs: &[f32]) -> f32 {
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx2")]
 unsafe fn sum_avx2(xs: &[f32]) -> f32 {
-    // the plain loop, compiled with AVX2 enabled: LLVM emits 256-bit vector code
-    xs.iter().sum()
+    // 8 independent accumulators: compiled with AVX2 enabled, LLVM keeps them
+    // in one 256-bit register (vaddps ymm)
+    let mut acc = [0.0f32; 8];
+    let chunks = xs.chunks_exact(8);
+    let tail: f32 = chunks.remainder().iter().sum();
+    for c in chunks {
+        for i in 0..8 { acc[i] += c[i]; }
+    }
+    acc.iter().sum::<f32>() + tail
 }
 ```
 
-Floating-point sums don't auto-vectorise by default (reordering changes rounding); summing in several independent accumulators, or using `chunks_exact(8)` with an `[f32; 8]` accumulator, fixes that. Portable `std::simd` is still nightly-only; the `wide` and `pulp` crates offer stable portable SIMD.
+Floating-point sums don't auto-vectorise by default (reordering changes rounding): a plain `xs.iter().sum()` compiles to scalar `vaddss` even with AVX2 enabled. Summing in several independent accumulators, as above with `chunks_exact(8)` and an `[f32; 8]` accumulator, fixes that (and changes the rounding slightly). Portable `std::simd` is still nightly-only; the `wide` and `pulp` crates offer stable portable SIMD.
 
 ### 7. LTO and PGO
 

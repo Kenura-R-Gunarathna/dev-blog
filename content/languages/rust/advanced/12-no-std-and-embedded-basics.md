@@ -111,7 +111,7 @@ mod tests {
 running 1 test
 test tests::averages ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
 Prove it really is `no_std` by building for a target without `std`:
@@ -200,7 +200,8 @@ fn panic(_info: &core::panic::PanicInfo) -> ! {
 ### 4. A portable embedded-hal driver, tested on the host
 
 ```rust
-// driver crate: #![no_std], depends on embedded-hal = "1"
+// driver crate src/lib.rs, depends on embedded-hal = "1"
+#![cfg_attr(not(test), no_std)] // std in tests: the mocks use Vec and println!
 use embedded_hal::delay::DelayNs;
 use embedded_hal::digital::OutputPin;
 
@@ -272,7 +273,7 @@ pub extern "C" fn checksum(ptr: *const u8, len: usize) -> u32 {
 cargo build --release --target wasm32-unknown-unknown   # crate-type = ["cdylib"]
 ```
 
-A module like this is a few hundred bytes. Add `alloc` with a small allocator only if you need it. For JS-facing modules, `wasm-bindgen` needs `std` (or its `alloc` support); see [wasm-bindgen core concepts](/languages/rust/wasm-bindgen/00-core-concepts) and the [FlowLens web embedding](/projects/flowlens-chart/05-web-embedding-and-wasm-bridge).
+A module like this is a few hundred bytes (about 500 bytes with Rust 1.96). Add `alloc` with a small allocator only if you need it. For JS-facing modules, `wasm-bindgen` needs `std` (or its `alloc` support); see [wasm-bindgen core concepts](/languages/rust/wasm-bindgen/00-core-concepts) and the [FlowLens web embedding](/projects/flowlens-chart/05-web-embedding-and-wasm-bridge).
 
 ---
 
